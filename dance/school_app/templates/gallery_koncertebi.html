@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}კონცერტები | ცეკვის სტუდია{% endblock %}
+
+{% block content %}
+
+<section class="page-banner gallery-banner" style="background-image: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQUGalSOPblRCAloyXIKSkO-JUsgmQQJhdDj1IrO_QLqzHp0M0QXgguYyLsaSGagpb-C8yWNFzsiqWv1Qg');">
+    <div class="container page-banner-content">
+        <div class="breadcrumb-trail">
+            <a href="{% url 'gallery' %}">გალერეა</a>
+            <span>/</span>
+            <span>კონცერტები</span>
+        </div>
+        <p class="eyebrow light-eyebrow">მოძრაობა კადრებში</p>
+        <h1>ჩვენი <span>კონცერტები.</span></h1>
+        <p>ემოციები, ენერგია და მომენტები, რომლებიც გვაერთიანებს.</p>
+
+        <div class="floating-glass-strip">
+            <div class="glass-stat">
+                <small>კატეგორია</small>
+                <strong>კონცერტები</strong>
+            </div>
+            <div class="glass-divider"></div>
+            <div class="glass-stat">
+                <small>სცენა</small>
+                <strong>ცოცხალი ემოცია</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="section-heading reveal-on-scroll">
+            <div>
+                <p class="eyebrow">ჩვენი სამყარო</p>
+                <h2>ცეკვა ყველა კადრში.</h2>
+            </div>
+            <p>ემოციები, ენერგია და მომენტები, რომლებიც გვაერთიანებს.</p>
+        </div>
+
+        <div class="course-grid">
+            <article class="course-card reveal-on-scroll">
+                <div class="course-photo-wrap">
+                    <div class="course-photo" style="background-image: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQUGalSOPblRCAloyXIKSkO-JUsgmQQJhdDj1IrO_QLqzHp0M0QXgguYyLsaSGagpb-C8yWNFzsiqWv1Qg');"></div>
+                    <span class="course-badge">კონცერტები</span>
+                </div>
+                <div class="course-content">
+                    <span class="course-index">01</span>
+                    <h3>კონცერტები</h3>
+                    <p>წელი და სცენის სახელი აქქქქ.</p>
+                </div>
+            </article>
+
+            <article class="course-card reveal-on-scroll">
+                <div class="course-photo-wrap">
+                    <div class="course-photo" style="background-image: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQUGalSOPblRCAloyXIKSkO-JUsgmQQJhdDj1IrO_QLqzHp0M0QXgguYyLsaSGagpb-C8yWNFzsiqWv1Qg');"></div>
+                    <span class="course-badge">კონცერტები</span>
+                </div>
+                <div class="course-content">
+                    <span class="course-index">02</span>
+                    <h3>კონცერტები</h3>
+                    <p>წელი და სცენის სახელი აქქქქ.</p>
+                </div>
+            </article>
+
+            <article class="course-card reveal-on-scroll">
+                <div class="course-photo-wrap">
+                    <div class="course-photo" style="background-image: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQUGalSOPblRCAloyXIKSkO-JUsgmQQJhdDj1IrO_QLqzHp0M0QXgguYyLsaSGagpb-C8yWNFzsiqWv1Qg');"></div>
+                    <span class="course-badge">კონცერტები</span>
+                </div>
+                <div class="course-content">
+                    <span class="course-index">03</span>
+                    <h3>კონცერტები</h3>
+                    <p>წელი და სცენის სახელი აქქქქ.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="values-band">
+    <div class="container">
+        <div class="course-switcher reveal-on-scroll">
+            <span class="switcher-label">გალერეის სექციები:</span>
+            <div class="switcher-links">
+                <a href="{% url 'gallery_koncertebi' %}" class="switcher-pill active">კონცერტები</a>
+                <a href="{% url 'gallery_gamzadeba' %}" class="switcher-pill">გამზადება</a>
+                <a href="{% url 'gallery_repeticia' %}" class="switcher-pill">რეპეტიცია</a>
+                <a href="{% url 'gallery_zborebi' %}" class="switcher-pill">ზბორები</a>
+                <a href="{% url 'gallery_jildoebi' %}" class="switcher-pill">ჯილდოები</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="simple-cta">
+    <div class="container reveal-on-scroll">
+        <p class="eyebrow">შენი ჯერია</p>
+        <h2>შემოდი ჩვენს სამყაროში.</h2>
+        <a href="{% url 'contact' %}" class="button button-gold">
+            დაგვიკავშირდი <span>↗</span>
+        </a>
+    </div>
+</section>
+
+{% endblock %}

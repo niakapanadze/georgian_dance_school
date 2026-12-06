@@ -1,5 +1,6 @@
-
 {% extends 'base.html' %}
+
+{% load static %}
 
 {% block title %}კონტაქტი | ცეკვის სტუდია{% endblock %}
 
@@ -15,7 +16,7 @@
 
 <section class="section-space">
     <div class="container contact-layout">
-        <div class="contact-copy">
+        <div class="contact-copy reveal-on-scroll">
             <p class="eyebrow">კონტაქტი</p>
             <h2>შენი პირველი ნაბიჯი აქ იწყება.</h2>
             <p>
@@ -49,11 +50,13 @@
             </div>
         </div>
 
-        <div class="contact-art">
+        <div class="contact-art reveal-on-scroll">
             <div class="contact-art-image"></div>
             <div class="contact-art-caption">
                 <span>შენი რიტმი გელოდება.</span>
-                <span>✳</span>
+                <a href="{% url 'home' %}" class="brand">
+                    <img src="{% static 'images/logo.png' %}" class="brand-logo" alt="Georgian Dance School">
+                </a>
             </div>
         </div>
     </div>

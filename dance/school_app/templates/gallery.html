@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}გალერეა | ცეკვის სტუდია{% endblock %}
@@ -15,7 +14,7 @@
 
 <section class="section-space">
     <div class="container">
-        <div class="gallery-heading">
+        <div class="gallery-heading reveal-on-scroll">
             <div>
                 <p class="eyebrow">ჩვენი სამყარო</p>
                 <h2>ცეკვა ყველა კადრში.</h2>
@@ -23,27 +22,27 @@
         </div>
 
         <div class="photo-grid">
-            <div class="photo-tile tile-one">
-                <span>კონცერტები</span>
-            </div>
-            <div class="photo-tile tile-two">
-                <span>გამზადება</span>
-            </div>
-            <div class="photo-tile tile-three">
-                <span>რეპტიცია</span>
-            </div>
-            <div class="photo-tile tile-four">
-                <span>ზბორები</span>
-            </div>
-            <div class="photo-tile tile-five">
-                <span>ჯილდოები</span>
-            </div>
+            <a href="{% url 'gallery_koncertebi' %}" class="photo-tile tile-one reveal-on-scroll">
+                <span>კონცერტები ↗</span>
+            </a>
+            <a href="{% url 'gallery_gamzadeba' %}" class="photo-tile tile-two reveal-on-scroll">
+                <span>გამზადება ↗</span>
+            </a>
+            <a href="{% url 'gallery_repeticia' %}" class="photo-tile tile-three reveal-on-scroll">
+                <span>რეპეტიცია ↗</span>
+            </a>
+            <a href="{% url 'gallery_zborebi' %}" class="photo-tile tile-four reveal-on-scroll">
+                <span>ზბორები ↗</span>
+            </a>
+            <a href="{% url 'gallery_jildoebi' %}" class="photo-tile tile-five reveal-on-scroll">
+                <span>ჯილდოები ↗</span>
+            </a>
         </div>
     </div>
 </section>
 
 <section class="simple-cta">
-    <div class="container">
+    <div class="container reveal-on-scroll">
         <p class="eyebrow">შენი ჯერია</p>
         <h2>შემოდი ჩვენს სამყაროში.</h2>
         <a href="{% url 'contact' %}" class="button button-gold">

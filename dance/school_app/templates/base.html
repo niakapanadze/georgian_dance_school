@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="ka">
@@ -7,20 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}ცეკვის სტუდია{% endblock %}</title>
-    <link rel="icon" type="image/png" href="{% static '/static/images/ilogo.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
-<header class="site-header">
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
     <div class="container navbar">
         <a href="{% url 'home' %}" class="brand">
-            <img src="/static/images/logo.png" class="brand-logo" alt="Dance School Logo">
+            <div class="brand-logo-wrap">
+                <img src="{% static 'images/logo.png' %}" class="brand-logo" alt="Dance School Logo">
+            </div>
             <span class="brand-name">ცეკვის სტუდია<small>DANCE • ART • PASSION</small></span>
         </a>
 
@@ -42,7 +45,9 @@
     <div class="container footer-top">
         <div>
             <a href="{% url 'home' %}" class="brand footer-brand">
-                <img src="{% static 'images/logo.png' %}" class="footer-logo" alt="Georgian Dance School">
+                <div class="brand-logo-wrap">
+                    <img src="{% static 'images/logo.png' %}" class="brand-logo" alt="Georgian Dance School">
+                </div>
                 <span class="brand-name">ცეკვის სტუდია<small>DANCE • ART • PASSION</small></span>
             </a>
             <p class="footer-note">აღმოაჩინე საკუთარი რიტმი.</p>
@@ -57,10 +62,80 @@
     </div>
 
     <div class="container footer-bottom">
-        <span>© {% now "Y" %} ცეკვის სტუდია</span>
+        <span>© 2011 - {% now "Y" %} ცეკვის სტუდია</span>
         <span>შექმნილია სიყვარულით და მოძრაობით.</span>
     </div>
 </footer>
+
+<script>
+    // 1. Scroll progress bar & header shadow
+    const progressBar = document.getElementById('scrollProgress');
+    const siteHeader = document.getElementById('siteHeader');
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = progress + '%';
+
+        if (scrollTop > 30) {
+            siteHeader.classList.add('scrolled');
+        } else {
+            siteHeader.classList.remove('scrolled');
+        }
+    });
+
+    // 2. Smooth reveal on scroll
+    const revealElements = document.querySelectorAll(
+        '.intro-layout, .discover-layout, .about-layout, .values-layout > div, .course-card, .pillar-card, .photo-tile, .contact-detail, .contact-art, .simple-cta, .home-end-inner'
+    );
+
+    revealElements.forEach((el, index) => {
+        el.classList.add('reveal-on-scroll');
+        el.style.transitionDelay = `${(index % 3) * 0.12}s`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // 3. 3D Tilt & Gold Glare for Course Cards, Pillar Cards, and Gallery Tiles
+    const interactiveCards = document.querySelectorAll('.course-card, .pillar-card, .photo-tile');
+
+    interactiveCards.forEach(card => {
+        const glare = document.createElement('div');
+        glare.classList.add('card-glare');
+        card.appendChild(glare);
+
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Subtle 6-degree 3D tilt following your cursor
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+    });
+</script>
 
 </body>
 </html>

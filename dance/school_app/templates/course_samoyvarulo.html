@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}სამოყვარულო | ცეკვის სტუდია{% endblock %}
+
+{% block content %}
+
+<section class="page-banner course-hero-banner course-photo-three">
+    <div class="container page-banner-content">
+        <div class="breadcrumb-trail">
+            <a href="{% url 'classes' %}">კურსები</a>
+            <span>/</span>
+            <span>03 • სამოყვარულო</span>
+        </div>
+        <p class="eyebrow light-eyebrow">რიტმი, ემოცია და თავისუფლება</p>
+        <h1>სამოყვარულო <span>კურსი.</span></h1>
+        <p>18+</p>
+
+        <div class="floating-glass-strip">
+            <div class="glass-stat">
+                <small>ასაკი</small>
+                <strong>18+</strong>
+            </div>
+            <div class="glass-divider"></div>
+            <div class="glass-stat">
+                <small>ფორმატი</small>
+                <strong>თავისუფალი ჯგუფი</strong>
+            </div>
+            <div class="glass-divider"></div>
+            <div class="glass-stat">
+                <small>მიმართულება</small>
+                <strong>სამოყვარულო</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="container about-layout">
+        <div class="editorial-frame reveal-on-scroll">
+            <div class="about-photo course-photo-three"></div>
+            <div class="floating-corner-badge">
+                <span>03</span>
+                <small>PASSION</small>
+            </div>
+        </div>
+
+        <div class="about-copy reveal-on-scroll">
+            <img src="{% static 'images/logo.png' %}" class="about-logo" alt="Georgian Dance School">
+            <p class="eyebrow">კურსის შესახებ</p>
+            <h2>სამოყვარულო ჯგუფი.</h2>
+            <p>
+                სამოყვარულო ჯგუფი მოიცავს ზრდასრულ ადამიანებს,
+                რომლებსაც ცეკვა უყვართ. გაკვეთილები იწყება 12:00
+                საათზე და გრძელდება საათნახევარი, შესაბამიასად
+                მთავრდება 13:30-ზე. გაკვეთილი ტარდება კვირაში
+                ორჯერ - სამშაბათს და ხუთშაბათს.
+            </p>
+            <p>
+                ჩვენთვის მნიშვნელოვანია ადამიანმა ცეკვით
+                ყოველთვის ისიამოვნოს-ზრდასრულ ასაკშიც კი.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'contact' %}" class="button button-gold">
+                    დაგვიკავშირდი <span>↗</span>
+                </a>
+                <a href="{% url 'classes' %}" class="text-link">
+                    ყველა კურსი <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="values-band">
+    <div class="container">
+        <div class="course-pillars-grid">
+            <div class="pillar-card reveal-on-scroll">
+                <span class="value-number">01</span>
+                <h3>თავისუფლება</h3>
+                <p>გამოხატე საკუთარი თავი მოძრაობით.</p>
+            </div>
+            <div class="pillar-card reveal-on-scroll">
+                <span class="value-number">02</span>
+                <h3>განვითარება</h3>
+                <p>ისწავლე, ივარჯიშე და გაიზარდე.</p>
+            </div>
+            <div class="pillar-card reveal-on-scroll">
+                <span class="value-number">03</span>
+                <h3>ერთიანობა</h3>
+                <p>გახდი მეგობრული გუნდის ნაწილი.</p>
+            </div>
+        </div>
+
+        <div class="course-switcher reveal-on-scroll">
+            <span class="switcher-label">სხვა კურსები:</span>
+            <div class="switcher-links">
+                <a href="{% url 'course_dawyebiti' %}" class="switcher-pill">01 • დაწყებითი</a>
+                <a href="{% url 'course_sakoncerto' %}" class="switcher-pill">02 • საკონცერტო</a>
+                <a href="{% url 'course_samoyvarulo' %}" class="switcher-pill active">03 • სამოყვარულო</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="simple-cta">
+    <div class="container reveal-on-scroll">
+        <p class="eyebrow">შემდეგი ნაბიჯი</p>
+        <h2>იპოვე შენი რიტმი.</h2>
+        <a href="{% url 'contact' %}" class="button button-gold">
+            დაგვიკავშირდი <span>↗</span>
+        </a>
+    </div>
+</section>
+
+{% endblock %}

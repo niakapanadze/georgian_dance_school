@@ -81,7 +81,9 @@
 
 <section class="home-end">
     <div class="container home-end-inner">
-        <img src="{% static 'images/logo.png' %}" class="home-logo" alt="Georgian Dance School">
+        <a href="{% url 'home' %}" class="brand">
+            <img src="{% static 'images/logo.png' %}" class="home-logo" alt="Georgian Dance School">
+        </a>
         <p class="eyebrow light-eyebrow">პირველი ნაბიჯი შენია</p>
         <h2>დავიწყოთ შენი<br>ცეკვის ისტორია?</h2>
         <a href="{% url 'contact' %}" class="button button-gold">

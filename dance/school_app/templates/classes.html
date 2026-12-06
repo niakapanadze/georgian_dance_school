@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}კურსები | ცეკვის სტუდია{% endblock %}
@@ -15,50 +14,59 @@
 
 <section class="section-space">
     <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal-on-scroll">
             <div>
                 <p class="eyebrow">აირჩიე მიმართულება</p>
-                <h2>რომელი ცეკვა გიზიდავს?</h2>
+                <h2>რომელი ცეკვა შეგებასამება?</h2>
             </div>
             <p>შეისწავლე მოძრაობა და აღმოაჩინე საკუთარი შესაძლებლობები.</p>
         </div>
 
         <div class="course-grid">
-            <article class="course-card">
-                <div class="course-photo course-photo-one"></div>
+            <a href="{% url 'course_dawyebiti' %}" class="course-card course-card-link reveal-on-scroll">
+                <div class="course-photo-wrap">
+                    <div class="course-photo course-photo-one"></div>
+                    <span class="course-badge">5 წლიდან</span>
+                </div>
                 <div class="course-content">
                     <span class="course-index">01</span>
                     <h3>დაწყებითი</h3>
                     <p>კლასები 1-4. იწყება 5 წლიდან.</p>
-                    <a href="{% url 'contact' %}" class="text-link">დაინტერესდი <span>↗</span></a>
+                    <span class="text-link">დაინტერესდი <span>↗</span></span>
                 </div>
-            </article>
+            </a>
 
-            <article class="course-card">
-                <div class="course-photo course-photo-two"></div>
+            <a href="{% url 'course_sakoncerto' %}" class="course-card course-card-link reveal-on-scroll">
+                <div class="course-photo-wrap">
+                    <div class="course-photo course-photo-two"></div>
+                    <span class="course-badge">კლასები 5-12</span>
+                </div>
                 <div class="course-content">
                     <span class="course-index">02</span>
                     <h3>საკონცერტო</h3>
                     <p>კლასები 5-12.</p>
-                    <a href="{% url 'contact' %}" class="text-link">დაინტერესდი <span>↗</span></a>
+                    <span class="text-link">დაინტერესდი <span>↗</span></span>
                 </div>
-            </article>
+            </a>
 
-            <article class="course-card">
-                <div class="course-photo course-photo-three"></div>
+            <a href="{% url 'course_samoyvarulo' %}" class="course-card course-card-link reveal-on-scroll">
+                <div class="course-photo-wrap">
+                    <div class="course-photo course-photo-three"></div>
+                    <span class="course-badge">18+</span>
+                </div>
                 <div class="course-content">
                     <span class="course-index">03</span>
                     <h3>სამოყვარულო</h3>
                     <p>18+</p>
-                    <a href="{% url 'contact' %}" class="text-link">დაინტერესდი <span>↗</span></a>
+                    <span class="text-link">დაინტერესდი <span>↗</span></span>
                 </div>
-            </article>
+            </a>
         </div>
     </div>
 </section>
 
 <section class="simple-cta">
-    <div class="container">
+    <div class="container reveal-on-scroll">
         <p class="eyebrow">მზად ხარ დასაწყებად?</p>
         <h2>შემდეგი ნაბიჯი შენია.</h2>
         <a href="{% url 'contact' %}" class="button button-gold">
